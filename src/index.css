@@ -1,0 +1,39 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/outfit';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: theme('colors.pin.200');
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-display text-base font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-soleil-500 text-white shadow-lg shadow-soleil-500/25 hover:bg-soleil-600 focus-visible:outline-soleil-600;
+  }
+  .btn-secondary {
+    @apply btn border-2 border-pin-700 text-pin-800 hover:bg-pin-700 hover:text-white focus-visible:outline-pin-700;
+  }
+  .btn-ghost-light {
+    @apply btn border-2 border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white;
+  }
+  .eyebrow {
+    @apply mb-3 inline-block font-display text-sm font-semibold uppercase tracking-widest text-soleil-600;
+  }
+}

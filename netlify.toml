@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Toutes les pages sont pré-rendues en HTML statique.
+# Ce fallback ne sert que les URL inconnues vers la page 404.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
